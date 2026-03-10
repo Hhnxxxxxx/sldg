@@ -1,0 +1,31 @@
+# CMake build
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# 编译输出
+*.o
+*.a
+*.so
+*.exe
+*.out
+
+# VSCode 临时文件（如你使用它）
+.vscode/
+
+
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# 资源叉
+._*
+
+# iCloud 本地缓存
+*.icloud
+
+# Finder 临时文件
+Icon?
