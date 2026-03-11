@@ -1,5 +1,5 @@
 #pragma once
-#include "core/cuda_compat.h"
+#include "../core/cuda_compat.h"
 
 HD inline void periodicAdjust(double &x_left, double &x_right,
                               double x_min, double x_max) {

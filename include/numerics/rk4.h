@@ -1,5 +1,5 @@
 #pragma once
-#include "core/cuda_compat.h"
+#include "../core/cuda_compat.h"
 
 #ifdef __CUDACC__
   #include <cuda_runtime.h>

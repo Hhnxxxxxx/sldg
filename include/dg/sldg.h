@@ -1,10 +1,5 @@
 #pragma once
-#include "core/cuda_compat.h"
-#include "numerics/rk4.h"
-#include "numerics/quadrature.h"
-#include "numerics/legendre.h"
-#include "numerics/periodic.h"
-#include "numerics/lu_small.h"
+#include "../math_utils.h"
 
 #include <cmath>
 
@@ -16,7 +11,7 @@ namespace sldg {
 
     class Solver1D {
         public:
-            // 1) 用户可配置参数：未来扩展并行/后端不破坏 ABI/API
+            // 1) User-configurable parameters: future extended parallelism/backend without breaking ABI/API
             struct Params {
                 double t0       = 0.0;
                 double t_final  = 0.0;
@@ -34,7 +29,7 @@ namespace sldg {
                 // std::string backend = "cpu";
             };
         
-            // 2) 统一回调接口：速度场、初值、精确解（可选）
+            // 2) Unified callback interface: velocity field, initial value, exact solution (optional)
             struct Callbacks {
                 double (*velocity)(double x, double t) = nullptr; // a(x,t)
                 double (*init)(double)                 = nullptr; // u(x,0)
@@ -58,13 +53,13 @@ namespace sldg {
             Params p_;
             Callbacks cb_;
             
-            int32_t ncell_ = 0;
-            int32_t ndof_  = 0;
-            int32_t nIntQuad_ = 0;   // = ndof_ + 1 (你旧版 numIntrgralGaussPoints_)
+            int32_t nCell_ = 0;
+            int32_t nDof_  = 0;
+            int32_t nIntQuad_ = 0;   // = ndof_ + 1
             double t_ = 0.0, dt_ = 0.0, dx_ = 0.0;
 
-            std::vector<double> xL_;     // 每个元素左端点
-            std::vector<double> xR_;     // 每个元素右端点
+            std::vector<double> xL_;     // Left point for each element
+            std::vector<double> xR_;     // Right point for each element
             std::vector<double> u_;      // size = ncell_*ndof_
             std::vector<double> rhs_;    // size = ncell_*ndof_            
     };

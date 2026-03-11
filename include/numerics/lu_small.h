@@ -1,5 +1,5 @@
 #pragma once
-#include "core/cuda_compat.h"
+#include "../core/cuda_compat.h"
 
 template<int N>
 HD inline bool solveLU_N(const double* A, const double* b, double* x,

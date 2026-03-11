@@ -1,5 +1,5 @@
 #pragma once
-#include "core/cuda_compat.h"
+#include "../core/cuda_compat.h"
 #include <cassert>
 
 inline double legendrePoly(int k, double x) {
