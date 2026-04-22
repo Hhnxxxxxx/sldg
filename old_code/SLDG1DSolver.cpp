@@ -38,10 +38,10 @@ SLDG1DSolver::~SLDG1DSolver() {
 }
 
 void SLDG1DSolver::initialVariables(){
-    dx_ = (xRight_ - xLeft_) / numElements_;
+    // dx_ = (xRight_ - xLeft_) / numElements_;
     
-    currentMesh_ = new Mesh(numElements_ + 1, numElements_);
-    upstreamMesh_ = new Mesh(numElements_ + 1, numElements_);
+    // currentMesh_ = new Mesh(numElements_ + 1, numElements_);
+    // upstreamMesh_ = new Mesh(numElements_ + 1, numElements_);
 
     searchResult_ = new int[numElements_];
 
@@ -65,7 +65,7 @@ void SLDG1DSolver::discretize() {
         currentMesh_->setNode(i, pointValue);
     }
 
-    for (int i = 0; i < numElements_; ++i) {
+    for (int i = 0; i < numElemewwnts_; ++i) {
         currentMesh_->setElement(i, currentMesh_->getNode(i), currentMesh_->getNode(i+1));
     }
 }

@@ -1,4 +1,7 @@
 #pragma once
+// libraries
+#include <vector>
+#include <cmath>
 
 // core
 #include "core/cuda_compat.h"
@@ -9,3 +12,6 @@
 #include "numerics/rk4.h"
 #include "numerics/periodic.h"
 #include "numerics/lu_small.h"
+
+// mesh
+#include "mesh/Mesh.h"
